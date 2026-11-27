@@ -43,12 +43,12 @@ export const problems = {
       service: serviceBySlug("ai-data"),
     },
     {
-      text: "Reports take days to put together, and the numbers still don’t agree.",
-      service: serviceBySlug("ai-data"),
-    },
-    {
       text: "The cloud bill grows every month, and nobody can explain why.",
       service: serviceBySlug("cloud-platforms"),
+    },
+    {
+      text: "Calls go unanswered when the team is out of the office, and customers give up.",
+      service: serviceBySlug("voip-cloud-pbx"),
     },
     {
       text: "A key client sent a security questionnaire you can’t confidently answer.",

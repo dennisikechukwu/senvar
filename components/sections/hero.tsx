@@ -64,19 +64,19 @@ export function Hero() {
   );
 }
 
-/** Honest stand-in for a "trusted by" row: the five services, each a route into the offer. */
+/** Honest stand-in for a "trusted by" row: every service, each a route into the offer. */
 function ServiceStrip() {
   return (
     <div className="relative z-10 border-t border-line">
-      <div className="container-site grid lg:grid-cols-[11rem_repeat(5,minmax(0,1fr))]">
+      <div className="container-site grid xl:grid-cols-[11rem_repeat(6,minmax(0,1fr))]">
         <h2 className="motion-fade flex items-center py-5 label-mono text-fg-muted" style={delay(t.servicesStart)}>
           {hero.servicesLabel}
         </h2>
-        <ul className="grid sm:grid-cols-2 lg:col-span-5 lg:grid-cols-5">
+        <ul className="grid sm:grid-cols-2 md:grid-cols-3 xl:col-span-6 xl:grid-cols-6">
           {services.map((service, index) => (
             <li
               key={service.slug}
-              className="motion-fade border-t border-line sm:odd:border-r lg:border-t-0 lg:border-l lg:odd:border-r-0"
+              className="motion-fade border-t border-line sm:odd:border-r md:border-r md:nth-[3n]:border-r-0 xl:border-t-0 xl:border-r-0 xl:border-l xl:odd:border-r-0"
               style={delay(t.servicesStart + (index + 1) * t.serviceStagger)}
             >
               <Link

@@ -3,6 +3,7 @@ import cloudPhoto from "@/assets/media/services/cloud-platforms.jpg";
 import securityPhoto from "@/assets/media/services/security-risk.jpg";
 import softwarePhoto from "@/assets/media/services/software-engineering.jpg";
 import strategyPhoto from "@/assets/media/services/strategy-enablement.jpg";
+import voipPhoto from "@/assets/media/services/voip-cloud-pbx.jpg";
 import type { StaticImageData } from "next/image";
 
 /* ─── Services: the single source for every page that mentions them ───
@@ -14,7 +15,11 @@ import type { StaticImageData } from "next/image";
    use, no attribution required), chosen with no identifiable faces so no
    stranger reads as a Senvar team member. Credits: AI & Data, Luke Chesser ·
    Cloud & Platforms, Beatriz Cattel · Software Engineering, Compagnons ·
-   Security & Risk, Jakub Żerdzicki · Strategy & Enablement, Compagnons. */
+   Security & Risk, Jakub Żerdzicki · Strategy & Enablement, Compagnons ·
+   VoIP & Cloud PBX, Julian Hochgesang.
+
+   DRAFT: VoIP & Cloud PBX was added after the original catalogue; confirm its
+   scope and wording before launch. */
 
 export type Service = {
   slug: string;
@@ -275,6 +280,53 @@ export const services: Service[] = [
       placeholder: { id: "IMG-06", brief: "Roadmap workshop: wall of notes, people mid-discussion, faces optional" },
     },
   }),
+  service({
+    slug: "voip-cloud-pbx",
+    index: "06",
+    name: "VoIP & Cloud PBX",
+    summary: "Business phone systems in the cloud, so every call reaches the right person, wherever they work.",
+    intro:
+      "Your phone system should work wherever your team does. We plan, set up and support VoIP and cloud PBX systems, so calls reach the right person, costs stay clear, and nobody is tied to a desk phone.",
+    signs: [
+      "Calls go unanswered when the team is out of the office, and customers give up.",
+      "The phone bill is high, and nobody is sure what you’re paying for.",
+      "Staff take work calls on personal mobiles, so the contacts leave when they do.",
+      "Opening a new office or hiring remotely means waiting weeks for a phone line.",
+    ],
+    outcomes: [
+      "Calls that reach the right person, in the office or away from it",
+      "Phone costs that are clear and easy to forecast",
+      "Business numbers that stay with the business, not the individual",
+    ],
+    deliverables: [
+      "Calling needs and network readiness review",
+      "Platform and provider comparison",
+      "Number porting plan",
+      "Call flows: menus, queues, ring groups and out-of-hours routing",
+      "Setup across desk phones, computers and mobile apps",
+      "Staff training and admin handover",
+    ],
+    specialisms: [
+      "Cloud PBX design and setup",
+      "SIP trunking",
+      "Number porting and new numbers",
+      "Auto-attendants, IVR and call queues",
+      "Softphones and mobile calling apps",
+      "Call recording and reporting",
+      "CRM and helpdesk integration",
+      "Network readiness for clear calls",
+    ],
+    approach: {
+      plan: "Map how calls come in today, who should answer them, and what your network can carry, then choose the right platform.",
+      build: "Port your numbers, build the call flows, and switch over at a quiet time with the old system ready as a fallback.",
+      improve: "Review missed calls, call reports and costs, and adjust routing as the team changes.",
+    },
+    image: {
+      src: voipPhoto,
+      alt: "Black IP desk phone on an office desk",
+      placeholder: { id: "IMG-09", brief: "Desk phone or headset in use at a real workstation, no faces needed" },
+    },
+  }),
 ];
 
 export function getService(slug: string): Service | undefined {
@@ -292,11 +344,11 @@ export function serviceBySlug(slug: string): Service {
 
 export const servicesCopy = {
   eyebrow: "Services",
-  title: "Five areas of expertise, built to work together.",
+  title: "Six areas of expertise, built to work together.",
   intro:
     "Each area brings together related specialisms. Most projects draw on more than one, so we plan them as one piece of work.",
   metadataDescription:
-    "AI & Data, Cloud & Platforms, Software Engineering, Security & Risk, and Strategy & Enablement: how Senvar helps growing businesses.",
+    "AI & Data, Cloud & Platforms, Software Engineering, Security & Risk, Strategy & Enablement, and VoIP & Cloud PBX: how Senvar helps growing businesses.",
   explore: (name: string) => `Explore ${name}`,
   detail: {
     breadcrumb: "Services",

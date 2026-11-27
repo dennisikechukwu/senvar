@@ -14,7 +14,7 @@ import { twoDigit } from "@/lib/format";
 
 const copy = servicesCopy.detail;
 
-/** All five pages are built ahead of time. Unknown slugs fall through to the 404 page. */
+/** Every service page is built ahead of time. Unknown slugs fall through to the 404 page. */
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
 }
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
 }
 
 /**
- * All five pages are prerendered in full, so a direct visit gets complete HTML.
+ * Every service page is prerendered in full, so a direct visit gets complete HTML.
  * `instant = false` opts out of Next's instant-navigation shell: wrapping the
  * page in <Suspense> for it made the content swap in after a placeholder and
  * shift the layout (CLS). Links to these pages use `prefetch`, which loads
