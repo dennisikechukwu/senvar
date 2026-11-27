@@ -1,0 +1,55 @@
+/* The timeline rail: a faint full-length line, with a citron line on top that
+   draws downward as the timeline scrolls through the viewport. */
+.rail {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: calc(0.5rem - 0.5px);
+  width: 1px;
+  background-color: var(--line);
+}
+
+.progress {
+  position: absolute;
+  inset: 0;
+  background-color: var(--fg);
+  transform-origin: top;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .progress {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: cover 15% cover 65%;
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    scale: 1 0;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+/* Node on the rail for each phase. */
+.node {
+  position: absolute;
+  top: 0.35rem;
+  left: 0;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--fg);
+  background-color: var(--color-mist);
+}
+.node::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  background-color: var(--color-citron);
+}

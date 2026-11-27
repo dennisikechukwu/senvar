@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+/* ═════════════════════════════════════════════════════════════
+   Tokens
+   ═════════════════════════════════════════════════════════════ */
+@theme {
+  --color-ivory: #f5f3ed; /* text on dark */
+  --color-mist: #eef2f1; /* light canvas: cool, drawn from the hero footage */
+  --color-ink: #111618; /* dark canvas, sampled from hero footage shadows */
+  --color-slate: #16222a; /* hero footage shade, used in overlays and tints */
+  --color-teal: #3a6e78; /* footage mid-tone, used only in light tints */
+  --color-citron: #d6f268; /* accent: primary actions, highlights */
+  --color-citron-bright: #e3f78f; /* primary action hover */
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --container-site: 82rem; /* 1312px */
+}
+
+/* Surface-aware colours: utilities read the current surface's variables,
+   so `text-fg-muted` or `border-line` adapt on ivory and on ink. */
+@theme inline {
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-line: var(--line);
+  --color-field: var(--field); /* form control borders: ≥ 3:1 */
+  --color-danger: var(--danger); /* error text and borders: ≥ 4.5:1 */
+
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+/* Light surface (default) */
+:root {
+  --fg: var(--color-ink);
+  --fg-muted: #555c5f; /* 6.14:1 on ivory */
+  --line: #c6cfd0;
+  --field: #7c8588; /* 3.77:1 on white fields */
+  --danger: #b42318; /* 5.82:1 on mist */
+  --focus-ring: var(--color-ink);
+
+  --header-h: 4.40625rem; /* 70.5px */
+  --duration-fast: 160ms;
+  --duration-base: 320ms;
+  --duration-slow: 640ms;
+  --duration-reveal: 1000ms;
+}
+
+/* Dark surface: add to any element; pair with `bg-ink` where it needs a fill. */
+.theme-dark {
+  --fg: var(--color-ivory);
+  --fg-muted: #a9b1b4; /* 8.37:1 on ink */
+  --line: color-mix(in srgb, var(--color-ivory) 12%, transparent);
+  --field: color-mix(in srgb, var(--color-ivory) 45%, transparent);
+  --danger: #f4a199;
+  --focus-ring: var(--color-citron);
+  color: var(--fg);
+}
+
+/* ═════════════════════════════════════════════════════════════
+   Base
+   ═════════════════════════════════════════════════════════════ */
+@layer base {
+  html {
+    background-color: var(--color-ink); /* overscroll above the dark header */
+    -webkit-text-size-adjust: 100%;
+    interpolate-size: allow-keywords; /* lets <details> animate to auto height */
+    scroll-padding-top: var(--header-h); /* in-page links land below the header */
+  }
+
+  body {
+    background-color: var(--color-mist);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* ═════════════════════════════════════════════════════════════
+   Layout & type
+   ═════════════════════════════════════════════════════════════ */
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+
+@utility section-pad {
+  padding-block: clamp(5rem, 3rem + 6vw, 9rem);
+}
+
+@utility heading-1 {
+  font-family: var(--font-display);
+  text-wrap: balance; /* even line lengths, no stranded words */
+  font-weight: 600;
+  /* Steeper below ~480px so long titles stay within 3 lines on phones;
+     identical to before at tablet and desktop widths. */
+  font-size: clamp(2.25rem, min(0.67rem + 7.3vw, 1.6rem + 4.2vw), 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+@utility heading-2 {
+  font-family: var(--font-display);
+  text-wrap: balance; /* even line lengths, no stranded words */
+  font-weight: 600;
+  font-size: clamp(1.875rem, 1.35rem + 1.8vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+@utility heading-3 {
+  font-family: var(--font-display);
+  text-wrap: balance; /* even line lengths, no stranded words */
+  font-weight: 600;
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+@utility heading-4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  font-weight: 600;
+  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+@utility lede {
+  text-wrap: pretty; /* avoids a single word stranded on the last line */
+  font-weight: 300;
+  font-size: clamp(1.09375rem, 1rem + 0.35vw, 1.21875rem);
+  line-height: 1.65;
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Light atmosphere: soft patches of the hero's slate and teal scattered over
+   mist, so light sections feel continuous with the footage. Apply to one
+   wrapper around consecutive light sections so the patches flow across them.
+   Strongest patch keeps --fg-muted at ≥ 4.9:1. */
+@utility atmosphere {
+  background-color: var(--color-mist);
+  background-image:
+    radial-gradient(42% 22% at 8% 4%, color-mix(in srgb, var(--color-teal) 16%, transparent), transparent 70%),
+    radial-gradient(38% 18% at 92% 16%, color-mix(in srgb, var(--color-slate) 10%, transparent), transparent 70%),
+    radial-gradient(46% 20% at 18% 44%, color-mix(in srgb, var(--color-slate) 8%, transparent), transparent 70%),
+    radial-gradient(40% 22% at 86% 60%, color-mix(in srgb, var(--color-teal) 14%, transparent), transparent 70%),
+    radial-gradient(36% 16% at 30% 84%, color-mix(in srgb, var(--color-citron) 18%, transparent), transparent 70%),
+    radial-gradient(44% 20% at 94% 98%, color-mix(in srgb, var(--color-slate) 9%, transparent), transparent 70%);
+}
+
+/* Dark atmosphere: the hero footage's tones scattered over ink. */
+@utility atmosphere-dark {
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(55% 45% at 8% 12%, color-mix(in srgb, var(--color-teal) 24%, transparent), transparent 70%),
+    radial-gradient(60% 50% at 82% 20%, var(--color-slate), transparent 70%),
+    radial-gradient(40% 30% at 88% 72%, color-mix(in srgb, var(--color-citron) 7%, transparent), transparent 70%); /* fades out before the bottom edge */
+}
+
+/* ═════════════════════════════════════════════════════════════
+   Interaction primitives
+   ═════════════════════════════════════════════════════════════ */
+
+/* Underline that draws in from the left. Drawn on hover of itself or of a
+   parent `.group` (e.g. a whole link row), and kept for the current page. */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  padding-bottom: 2px;
+  transition: background-size var(--duration-base) var(--ease-out-expo);
+}
+.link-underline:hover,
+.link-underline[aria-current="page"],
+.group:hover .link-underline,
+.group:focus-visible .link-underline {
+  background-size: 100% 1px;
+}
+
+/* Diagonal hatch for image slots awaiting photography. */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 11px,
+    color-mix(in srgb, currentColor 12%, transparent) 11px 12px
+  );
+}
+
+/* Native <details> that opens and closes smoothly where supported. */
+.disclosure > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.disclosure::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height var(--duration-base) var(--ease-out-expo),
+    content-visibility var(--duration-base) allow-discrete;
+}
+.disclosure[open]::details-content {
+  height: auto;
+}
+
+/* ═════════════════════════════════════════════════════════════
+   Motion: entrance on load (set `--delay` inline to stagger)
+   ═════════════════════════════════════════════════════════════ */
+@keyframes line-in {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-line {
+    animation: line-in var(--duration-reveal) var(--ease-out-expo) both var(--delay, 0ms);
+  }
+  .motion-fade {
+    animation: fade-up var(--duration-slow) var(--ease-out-expo) both var(--delay, 0ms);
+  }
+  .motion-backdrop {
+    animation: fade-in 1.6s var(--ease-out-expo) both var(--delay, 0ms);
+  }
+}
+
+/* ═════════════════════════════════════════════════════════════
+   Motion: scroll-linked (progressive enhancement, no JavaScript;
+   browsers without scroll timelines show the static layout)
+   ═════════════════════════════════════════════════════════════ */
+@keyframes drift {
+  to {
+    transform: translateY(8%) scale(1.04);
+  }
+}
+@keyframes recede {
+  to {
+    opacity: 0.35;
+    transform: translateY(-6%);
+  }
+}
+/* Text brightens as it reaches the middle of the screen, then settles back.
+   Both ends use --fg-muted, which passes contrast, so it is always readable. */
+@keyframes spotlight {
+  0%,
+  100% {
+    color: var(--fg-muted);
+  }
+  40%,
+  60% {
+    color: var(--fg);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-drift {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    .scroll-recede {
+      animation: recede linear both;
+      animation-timeline: view();
+      animation-range: exit 10% exit 90%;
+    }
+    .scroll-reveal {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+    }
+    .scroll-spotlight {
+      animation: spotlight linear both;
+      animation-timeline: view();
+      animation-range: cover 15% cover 85%;
+    }
+  }
+}

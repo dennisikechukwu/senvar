@@ -1,0 +1,22 @@
+/* Shrinking bar that shows the time left before the dialog closes itself.
+   The animation restarts each time the dialog opens, because its contents
+   go from not rendered (display: none) to rendered. */
+@keyframes countdown {
+  from {
+    scale: 1 1;
+  }
+  to {
+    scale: 0 1;
+  }
+}
+
+.countdown {
+  transform-origin: left;
+  animation: countdown var(--dismiss-ms) linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countdown {
+    display: none;
+  }
+}

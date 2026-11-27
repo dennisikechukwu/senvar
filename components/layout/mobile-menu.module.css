@@ -1,0 +1,77 @@
+/* Panel: kept in the DOM so it can animate; `visibility` removes it from
+   the tab order and accessibility tree while closed. */
+.panel {
+  position: fixed;
+  inset: var(--header-h) 0 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--duration-base) var(--ease-out-expo),
+    visibility 0s linear var(--duration-base);
+}
+.panel[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transition:
+    opacity var(--duration-base) var(--ease-out-expo),
+    visibility 0s;
+}
+
+/* Staggered items */
+.item {
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out-expo);
+}
+.panel[data-open="true"] .item {
+  opacity: 1;
+  transition-delay: calc(var(--i, 0) * 50ms + 80ms);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .item {
+    translate: 0 1.25rem;
+    transition:
+      opacity var(--duration-slow) var(--ease-out-expo),
+      translate var(--duration-slow) var(--ease-out-expo);
+  }
+  .panel[data-open="true"] .item {
+    translate: 0 0;
+  }
+}
+
+/* Two bars that cross into an X */
+.icon {
+  position: relative;
+  display: block;
+  width: 1.375rem;
+  height: 0.75rem;
+}
+.icon > span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transition:
+    top var(--duration-base) var(--ease-out-expo),
+    rotate var(--duration-base) var(--ease-out-expo);
+}
+.icon > span:first-child {
+  top: 0;
+}
+.icon > span:last-child {
+  top: calc(100% - 1.5px);
+}
+.icon[data-open="true"] > span {
+  top: calc(50% - 0.75px);
+}
+.icon[data-open="true"] > span:first-child {
+  rotate: 45deg;
+}
+.icon[data-open="true"] > span:last-child {
+  rotate: -45deg;
+}

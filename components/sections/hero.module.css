@@ -1,0 +1,63 @@
+/*
+  Senvar hero atmosphere over the footage. Every layer uses one shade
+  sampled from the footage's own shadows (≈ #1A262C, deepened slightly),
+  so overlays read as part of the video rather than boxes laid on top.
+
+  Layers, top → bottom:
+  1. Citron horizon — a faint warm glow low on the right (brand accent).
+  2. Top veil — soft shade under the transparent nav for legibility.
+  3. Bottom veil — the video sinks into its own shade beneath the
+     service strip; never fully opaque, so the footage still moves there.
+  4. Legibility — dense shade behind the copy, opening toward the right.
+  --color-slate in globals.css is this shade; update it when footage changes.
+*/
+.scrim {
+  --hero-shade: var(--color-slate);
+
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      55% 40% at 90% 110%,
+      color-mix(in srgb, var(--color-citron) 9%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--hero-shade) 75%, transparent) 0%,
+      transparent 22%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 58%,
+      color-mix(in srgb, var(--hero-shade) 55%, transparent) 80%,
+      color-mix(in srgb, var(--hero-shade) 88%, transparent) 100%
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--hero-shade) 92%, transparent) 0%,
+      color-mix(in srgb, var(--hero-shade) 80%, transparent) 34%,
+      color-mix(in srgb, var(--hero-shade) 40%, transparent) 62%,
+      transparent 100%
+    );
+}
+
+/* Narrow screens: copy spans the full width, so the veil is even. */
+@media (max-width: 63.999rem) {
+  .scrim {
+    background:
+      radial-gradient(
+        90% 40% at 100% 100%,
+        color-mix(in srgb, var(--color-citron) 8%, transparent),
+        transparent 70%
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--hero-shade) 70%, transparent) 0%,
+        color-mix(in srgb, var(--hero-shade) 50%, transparent) 40%,
+        color-mix(in srgb, var(--hero-shade) 62%, transparent) 70%,
+        color-mix(in srgb, var(--hero-shade) 88%, transparent) 100%
+      );
+  }
+}

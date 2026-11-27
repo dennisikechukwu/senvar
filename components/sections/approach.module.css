@@ -1,0 +1,74 @@
+/* Index of steps (desktop): muted until active; the bar fills with scroll. */
+.indexItem {
+  color: var(--fg-muted);
+  transition: color var(--duration-base) var(--ease-out-expo);
+}
+.indexItem[data-active] {
+  color: var(--fg);
+}
+.bar {
+  position: relative;
+  display: block;
+  height: 1px;
+  overflow: hidden;
+  background-color: var(--line);
+}
+.bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-citron);
+  transform-origin: left;
+  scale: var(--fill, 0) 1;
+}
+
+/* Desktop: a tall track scrolls past a pinned, full-height stage, and the
+   step panels share one grid cell, crossfading as the active step changes.
+   Below 64rem everything stacks and scrolls normally. */
+@media (min-width: 64rem) {
+  .track {
+    height: calc(var(--steps) * 100svh);
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  .panels > * {
+    grid-area: 1 / 1;
+  }
+  .panel {
+    opacity: 0;
+    translate: 0 1.5rem;
+    pointer-events: none;
+    transition:
+      opacity var(--duration-slow) var(--ease-out-expo),
+      translate var(--duration-slow) var(--ease-out-expo);
+  }
+  .panel[data-active] {
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+  }
+  .deliverable {
+    opacity: 0;
+    translate: 0 0.75rem;
+    transition:
+      opacity var(--duration-slow) var(--ease-out-expo),
+      translate var(--duration-slow) var(--ease-out-expo);
+  }
+  .panel[data-active] .deliverable {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: calc(var(--i) * 60ms + 120ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .deliverable {
+    translate: none !important;
+    transition-duration: 1ms !important;
+  }
+}

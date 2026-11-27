@@ -1,0 +1,28 @@
+{
+  "brand": "Senvar",
+  "status": "Working-name concept; exact-name overlap identified",
+  "colors": {
+    "plum": "#241C2B",
+    "ivory": "#F5F3ED",
+    "citron": "#D6F268",
+    "muted": "#706976",
+    "mist": "#DCD8DF"
+  },
+  "typography": {
+    "heading": "Manrope",
+    "body": "IBM Plex Sans",
+    "label": "IBM Plex Mono"
+  },
+  "tagline": "Clear thinking. Solid systems.",
+  "spacingPx": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64,
+    96
+  ]
+}
