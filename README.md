@@ -10,6 +10,7 @@ npm install
 npm run dev                  # http://localhost:3000
 ```
 
+<!--
 ## Environment
 
 | Variable | What it's for |
@@ -20,6 +21,7 @@ npm run dev                  # http://localhost:3000
 | `SITE_URL` | Public URL, e.g. `https://senvar.com` |
 
 Set the same variables in Vercel or Amplify when deploying.
+-->
 
 ## Where things live
 
